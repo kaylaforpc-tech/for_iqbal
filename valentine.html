@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine Iqbal ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS: Tampilan & Gaya */
+        :root {
+            --primary-color: #ff4d6d;
+            --bg-color: #ffe5ec;
+            --paper-color: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#ffb3c6 1px, transparent 1px);
+            background-size: 20px 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #590d22;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            height: 80vh;
+            position: relative;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Halaman / Slide */
+        .page {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page.active {
+            display: flex; 
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .italic-small {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* Tombol Navigasi */
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #c9184a;
+        }
+
+        /* Amplop */
+        .envelope {
+            cursor: pointer;
+            font-size: 4rem;
+            animation: bounce 2s infinite;
+        }
+
+        .letter-content {
+            display: none;
+            background: var(--paper-color);
+            padding: 15px;
+            border: 2px dashed var(--primary-color);
+            border-radius: 10px;
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.1rem;
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+            width: 100%;
+        }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); } 
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Background Hearts */
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.6);
+            animation: floatUp 10s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .btn-group { display: flex; gap: 10px; }
+        #btn-no { position: relative; }
+        img { max-width: 80%; border-radius: 15px; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        /* Audio Player hidden but functional */
+        audio { display: none; }
+
+        /* Lirik Style */
+        .lyrics {
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.2rem;
+            color: #d63384;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <audio id="musik" src="iloveyouso.mp3" loop></audio>
+
+    <div class="container">
+        
+        <div class="page active" id="page1">
+            <h1>Happy Valentine Iqbal o(≧∀≦)o❤️!!</h1>
+            <p class="italic-small">Yipppiieee Alooww ayangg!! Hihi dibuka yaa^^ Aku buat Ini untukk Kamuu!!<br><br>
+            Semogaa Iqball Suka ya 〒▽〒</p>
+            <div style="font-size: 6rem;">💌</div>
+            <button class="btn" onclick="nextPage(2)">Mulai</button>
+        </div>
+
+        <div class="page" id="page2">
+            <h2>Pesan Buatt Abang..</h2>
+            <div id="envelope" class="envelope" onclick="openLetter()">📩</div>
+            <p id="click-hint" class="italic-small">Klik Dicinii...</p>
+            <div id="letter-text" class="letter-content">
+                <p>
+                    <b>Alooo ayanggg!! Hihii...Selamat Valentinee ya.. 💕</b><br><br>
+                    Pertama tama aku mau ucapin Makasi udah jadi pasangan akuu, udah sayang sama aku, udahh Ngertii aku bangettttt!! 
+                    Aku senang sama kamuu, hari hari ku bewarna sama kamuu, semenjak ada kamuu aku seneng bgt bisa exited berbagi ceritaaa.<br><br>
+                    Aku jugaa seneng kamuu Ceritaaa banyak sama akuu, Makasi jugaa kita udah salingg percaya dan Support gini, aku ga nyangka kehadiran kamu begitu merubah Rasa ku.<br><br>
+                    Selamat valentine ya sayang sekali lagiii. Yippiiiiee (≧∀≦*), Jangan pernah bosen sama aku yaa, jangan pernahh marah marah hihi, akuu atutt dimarahin kamuu.<br><br>
+                    Akuu mauu hari valentine ini Spesial banget buat kamu, Pokoknya Semuaa harusss kitaa rayainnn ( ￣ー￣) !! Aku ga mauu ayang aku ga beruntungg ama aku, Aku buatin apa yang aku bisaa buatt kamuu semuaaa, Sekali lagi happy valentine!!<br>
+                    <br>
+                    -Adek kesayanganmu.  
+                </p>
+            </div>
+            <button class="btn hidden" id="btn-page2" style="display:none;" onclick="nextPage(3)">klik Lagii >></button>
+        </div>
+
+        <div class="page" id="page3">
+            <h2>You are my Favorite person ❤️</h2>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExY3d6OGNmM3F1aTlqMDVvaTMza2MzcHFjY244N2hxNXAwaHZiNTVxdiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1JmGiBtqTuehfYxuy9/giphy.gif" alt="Cute Bears">
+            <p>Makasih ya abang udah selalu ada buat aku. abang itu rumah ternyaman aku.</p>
+            <button class="btn" onclick="nextPage(4)">Next</button>
+        </div>
+
+        <div class="page" id="page4">
+            <h2>Kenapa Iqbal? 🤔</h2>
+            <ul style="text-align: left; padding-left: 20px;">
+                <li>✨ Karena kamu sayangnyaa adekk.</li>
+                <li>🛡️ Karena kamu orang cpeciall nya adek.</li>
+                <li>🥰 Karena kamu cintanya adek.</li>
+                <li>🔒 Karena aku sayang banget sama abanggg!</li>
+            </ul>
+            <button class="btn" onclick="nextPage(5)">Lanjut lagii</button>
+        </div>
+
+        <div class="page" id="page5">
+            <h2>abang Sayang aku gak? 😝</h2>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2tsYXZ0NGFtbnBnY2d5Ym56MHI1ZDRkenBwMzVsN2I4dDR2cXVyOSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/NBs1mJNW8qCPrsauIN/giphy.gif" style="width: 150px;">
+            <div class="btn-group">
+                <button class="btn" onclick="alert('Yeyyy! Aku juga sayang Iqbal banyakkk Banyaaak Yippiieee❤️'); nextPage(6);">Sayang Banget!</button>
+                <button class="btn" id="btn-no" onmouseover="moveButton()">Enggak 😜</button>
+            </div>
+        </div>
+
+        <div class="page" id="page6">
+            <h2>Hadiah Buat Abang karna udah baca!🎁</h2>
+            <div style="font-size: 5rem; cursor: pointer;" onclick="this.innerHTML='💐'; alert('Bunga spesial buat orang spesial! 🌹');">🎁</div>
+            <p class="italic-small">Buka kadonya...</p>
+            <button class="btn" onclick="nextPage(7)">Terakhir...</button>
+        </div>
+
+        <div class="page" id="page7">
+            <h1>I Love You, Iqbal! ❤️</h1>
+            <p>Semoga Abang suka ya sama Kado valentineku ini ><.</p>
+            
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExODF5YmpwN2JoM3NnODRzenpkZmsybjhhZm00YTd0dnVybWdxZDlrNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5bdhq6YF0szPaCEk9Y/giphy.gif" alt="Love">
+            
+            <div class="lyrics">
+                💕 I love you iqbal Banya banyaaa (≧∀≦)ゞ<br>
+                hihihihi Mwaaaah. 💕<br>
+                Aku buat ini untukk Abanggg cemuaa ihhhi maaf ya aku sembunyiin 
+                maafin yaa hehe spesial soalnya buat abang. YIPPIIIEE 
+            </div>
+            <br>
+            <button class="btn" style="background-color: #555;" onclick="nextPage(1)">Ulangi dari awal ↺</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Javascript: Logika Interaksi
+        
+        function nextPage(pageNumber) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const targetPage = document.getElementById(`page${pageNumber}`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Putar musik otomatis saat masuk halaman 7
+            if (pageNumber === 7) {
+                playMusic();
+            } else if (pageNumber === 1) {
+                stopMusic();
+            }
+        }
+
+        function playMusic() {
+            var audio = document.getElementById("musik");
+            audio.play().catch(function(error) {
+                console.log("Browser memblokir autoplay, tombol manual diperlukan.");
+            });
+        }
+
+        function stopMusic() {
+            var audio = document.getElementById("musik");
+            audio.pause();
+            audio.currentTime = 0;
+        }
+
+        function openLetter() {
+            document.getElementById('envelope').style.display = 'none';
+            document.getElementById('click-hint').style.display = 'none';
+            document.getElementById('letter-text').style.display = 'block';
+            document.getElementById('btn-page2').style.display = 'inline-block';
+        }
+
+        function moveButton() {
+            const btnNo = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${x}px`;
+            btnNo.style.top = `${y}px`;
+        }
+
+        // Efek Hujan Hati
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 30 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 300);
+
+    </script>
+</body>
+</html>
